@@ -1,0 +1,3 @@
+- insert:
+    - id: vekha-mcp
+      name: '@synapsea/dsh-vekha'
