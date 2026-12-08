@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Synapsea plugins",
+    "ru": "Плагины Synapsea"
+  },
+  "plugins": [
+    {
+      "name": "@synapsea/dsh-vekha",
+      "title": {
+        "en": "Vekha",
+        "ru": "Веха"
+      },
+      "description": {
+        "en": "Connect selected Vekha MCP capabilities using a scoped Vekha key.",
+        "ru": "Подключите выбранные функции MCP Вехи с ключом ограниченного доступа."
+      },
+      "author": "Synapsea",
+      "homepage": "https://vekha.synapsea.agency/api/ai",
+      "icon": "https://raw.githubusercontent.com/ShyDamn/vekha-agents/3791c205e1820f9605c5b25e67823135fbc451f2/plugins/vekha/assets/icon.svg",
+      "repository": {
+        "url": "https://github.com/ShyDamn/vekha-agents",
+        "directory": "deepseek-harness"
+      },
+      "versions": [
+        {
+          "version": "0.9.0",
+          "publishTimestamp": 1796707746,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ShyDamn/vekha-agents",
+            "commit": "3791c205e1820f9605c5b25e67823135fbc451f2",
+            "path": "deepseek-harness"
+          },
+          "engines": {
+            "dsh": "0.2.2-rc.5"
+          }
+        }
+      ]
+    }
+  ]
+}
