@@ -1,139 +1,168 @@
-# Vekha for AI assistants · 0.8.3 beta
+# Vekha for AI assistants · 0.9.0 beta
 
-[Vekha](https://vekha.synapsea.agency/) connects your selected travel plans to
-your AI assistant. Read days and travel documents, prepare itinerary changes,
-checklists and budgets, then preview and save authorized edits. Fixed bookings
-are protected. Connecting Vekha is free; your AI provider's own fees may apply.
+[Vekha](https://vekha.synapsea.agency/) connects selected travel plans to a
+compatible AI assistant. Read itineraries and explicitly permitted documents,
+prepare changes and inspect their preview before saving. Connecting Vekha is
+free; your AI provider's own fees may apply.
 
-**This repository contains client packages only.** The mobile app, backend,
-production configuration and user content are private. This beta distribution
-is separate from approval in any vendor's official directory.
+Download versioned packages and their SHA-256 checksums from the
+[0.9.0 beta release](https://github.com/ShyDamn/vekha-agents/releases/tag/v0.9.0).
+The server downloads below are updated separately. This repository contains
+client packages only. Backend, mobile app, production configuration and user
+content are private. Vendor directories review their own listings separately.
 
-## Claude Code
+## Choose the actual receiver first
 
-In Claude Code:
+In Vekha → Settings → AI assistants choose the service that really receives
+your data, then select trips and capabilities. A local CLI, editor or interface
+can use a different model/provider: its name alone does not establish the
+receiver. For an operator-configured custom receiver, select that exact entry.
+
+ChatGPT/OpenAI, hosted Claude/Anthropic and Grok.com have separate registered OAuth identities.
+Other compatible clients use a separate scoped direct key for the actual
+receiver. Never reuse another provider's key or impersonate its OAuth client.
+Missing or pending recipient assessment keeps personal trips unavailable;
+installing a package or checking a consent box does not approve that receiver.
+Readiness describes Vekha configuration, not a legal conclusion about every
+downstream processor. Old keys gain no permissions automatically.
+
+## ChatGPT
+
+Download the [ChatGPT ZIP](https://vekha.synapsea.agency/api/ai/download/vekha-chatgpt.zip)
+when your account offers custom plugin upload. The portable plugin is under
+`plugins/vekha/`; do not upload the whole multi-client repository. Alternatively,
+add `https://vekha.synapsea.agency/api/v1/ai/mcp` as a custom OAuth MCP server.
+Start from ChatGPT, open Vekha, check ChatGPT/OpenAI, the pairing code, trips
+and permissions, then approve. Return to the original browser tab to finish.
+No key goes into chat. Mobile/account availability depends on the client;
+a public Vekha directory listing is not claimed.
+
+## Claude chat, Cowork and Claude Code
+
+Download the [Claude ZIP](https://vekha.synapsea.agency/api/ai/download/vekha-claude.zip)
+for **Customize → Plugins → Add → Upload plugin**. It contains
+`.claude-plugin/plugin.json`, `.mcp.json` and the travel-plans skill. Installing
+it does not authenticate you or grant access. Connect from the plugin's
+Connectors tab, then confirm the distinct Claude/Anthropic recipient in Vekha.
+Return to Claude to finish OAuth. Do not approve a ChatGPT/OpenAI consent.
+
+For standalone Claude Code, the Vekha Git marketplace keeps the protected key
+prompt. After adding the marketplace, install or update the `vekha` plugin:
 
 ```text
 /plugin marketplace add ShyDamn/vekha-agents
 /plugin install vekha@synapsea-vekha
 ```
 
-Use a current official Claude Code release with sensitive plugin `userConfig`.
-On enabling Vekha, enter a separate key in the protected **Vekha API key** prompt.
-Create it in **Vekha → Settings → AI assistants**, choosing trips and permissions.
-The marketplace installation alone does not authenticate you. Do not paste the
-key in chat or the terminal. Check `/mcp` after configuration.
+For a local directory installation, Claude Code can also use the separate
+[key-based CLI ZIP](https://vekha.synapsea.agency/api/ai/download/vekha-grok.zip),
+shared with Grok Build because both support this plugin format. Extract into
+`vekha-grok-0.9.0`, supply your separate scoped Vekha key through protected local
+management of `VEKHA_API_KEY`, then run:
+
+```sh
+claude --plugin-dir ./vekha-grok-0.9.0
+```
+
+The fixed `.mcp.json` header expands `${VEKHA_API_KEY}`; this is a Vekha key,
+never your Anthropic/provider API key. Check `/mcp`. Standalone Code OAuth uses
+localhost callbacks and is not covered by the registration for hosted Claude.
+The hosted Claude/Cowork ZIP keeps its existing OAuth descriptor unchanged.
+See [Claude Code MCP](https://code.claude.com/docs/en/mcp#environment-variable-expansion-in-mcpjson)
+and [plugin loading](https://code.claude.com/docs/en/plugins).
+
+## Claude Desktop MCPB
+
+[MCPB download](https://vekha.synapsea.agency/api/ai/download/vekha.mcpb) is a
+Desktop Extension, a different format from the Claude plugin ZIP. Open it in
+Claude Desktop and enter a separate scoped key in the sensitive **Vekha API
+key** field. Select the actual model/provider as receiver in Vekha first.
+Node.js 22+ and a Desktop version with MCPB support are required.
+
+## Codex on Windows
+
+Extract the [Windows package](https://vekha.synapsea.agency/api/ai/download/vekha-plugins.zip),
+open `Install-Vekha.vbs` and enter a separate scoped key in the connection
+window. It verifies the key and uses Windows CurrentUser encryption. Use
+`Connect-Vekha.vbs` to change it, then open a new Codex chat. Choose the actual
+receiving service; installing Codex does not authenticate ChatGPT.
 
 ## Gemini CLI
 
-Install with the official Gemini CLI (Node.js 22+ available to MCP servers):
+Install from the tagged repository with Node.js 22+ available:
 
 ```sh
-gemini extensions install https://github.com/ShyDamn/vekha-agents --ref v0.8.3
+gemini extensions install https://github.com/ShyDamn/vekha-agents --ref v0.9.0
 ```
 
-Alternatively, download the [native Gemini ZIP](https://github.com/ShyDamn/vekha-agents/releases/download/v0.8.3/vekha-gemini-0.8.3.zip),
-extract it into `vekha-gemini-0.8.3`, then run
-`gemini extensions install ./vekha-gemini-0.8.3`. Gemini CLI 0.66 accepts a local
-directory, not a local ZIP file or a direct ZIP installation URL. The native
-archive contains only the Gemini extension. Enter your key in its sensitive
-**Vekha API key** installation prompt.
-Change it with `gemini extensions config vekha`; inspect `/mcp`. Verify the
-client's credential-storage backend before using a real key.
-No install hook, downloaded executable, dependency install or blanket tool
-approval is added. This targets **Gemini CLI**, not the regular Gemini chat.
+For a local installation, download the [native Gemini ZIP](https://vekha.synapsea.agency/api/ai/download/vekha-gemini.zip),
+extract into `vekha-gemini-0.9.0`, and run with Node.js 22+ available:
+
+```sh
+gemini extensions install ./vekha-gemini-0.9.0
+gemini extensions config vekha "Vekha API key" --scope user
+```
+
+Enter the value only in the extension's sensitive prompt; never append it to
+the command. Choose the actual receiver, for example Gemini/Google when that
+is the configured service. Check `/mcp` and the credential-storage backend on
+your device. The declared sensitive setting passes only its required key to
+the fixed stdio bridge. No blanket tool trust or install hook is added.
+This targets Gemini CLI, not ordinary Gemini chat.
 
 ## Qwen Code
 
-Use a current official Qwen Code release with native extension settings and
-Node.js 22+:
+Download the [native Qwen ZIP](https://vekha.synapsea.agency/api/ai/download/vekha-qwen.zip),
+save as `vekha-qwen-0.9.0.zip`, and run with Node.js 22+ available:
 
 ```sh
-qwen extensions install https://github.com/ShyDamn/vekha-agents/releases/download/v0.8.3/vekha-qwen-0.8.3.zip
-```
-
-Use the native archive, not the repository root: Qwen also understands Claude
-marketplaces and can otherwise select the wrong installer. Enter your key in
-the sensitive extension setting. To change it interactively:
-
-```sh
+qwen extensions install ./vekha-qwen-0.9.0.zip
 qwen extensions settings set vekha "Vekha API key" --scope user
 ```
 
-Do not append the key to the command. Qwen can select its encrypted-file backend
-when the OS keychain is unavailable; verify the backend on your own device.
-Never put a populated key into a project `.env`/settings file. This targets
-**Qwen Code**, not the regular Qwen chat.
+Use the native archive rather than the multi-client repository. Enter a key
+for the actual receiver in the sensitive extension setting. Verify its secure
+storage on your device; do not put a real key in a project file or `.env`.
+This targets Qwen Code, not ordinary Qwen chat.
 
-## ChatGPT and Codex
+## Grok Build and other MCP clients
 
-[Setup guide and existing downloads](https://vekha.synapsea.agency/api/ai).
-ChatGPT uses OAuth: approve the matching code, trips and permissions inside
-Vekha. The same ChatGPT account can use a connected plugin on supported mobile
-clients. Availability depends on the account and client. **A public Vekha
-directory listing is not yet approved; do not mistake the generic directory for
-a Vekha listing.**
+In Grok.com, add the MCP endpoint under Connectors and leave the header list
+empty to initiate OAuth. Public place search is available after authorization.
+Grok.com is still pending approval for private trip access in Vekha.
 
-The portable plugin lives in `plugins/vekha/`; upload its standalone ZIP when
-your client offers custom plugin uploads. Do not upload this whole multi-client
-repository as a ChatGPT plugin. The Windows Codex installer and Claude Desktop
-MCPB are separate existing downloads in the setup guide. A directory-installed
-Codex client uses the packaged OAuth configuration; the Windows installer uses
-its existing local DPAPI-protected key connection.
+Download the [Grok Build ZIP](https://vekha.synapsea.agency/api/ai/download/vekha-grok.zip),
+extract into `vekha-grok-0.9.0` and follow [grok/README.md](grok/README.md).
+Grok Build supports this Claude Code-compatible plugin format. Supply a
+receiver-scoped key through your local protected environment setup, then run
+`grok --plugin-dir ./vekha-grok-0.9.0`; inspect `/mcps` or `grok mcp doctor`.
+No plugin-upload support for grok.com consumer chat is claimed.
 
-## VS Code and other clients
+The Streamable HTTP endpoint is `https://vekha.synapsea.agency/api/v1/ai/mcp`.
+Other MCP clients need their own protected Authorization setting or a supported
+stdio bridge.
+`vscode-mcp.json` is a user-config password-input template, not a universal
+Copilot installer. A CLI name does not identify every model it may call.
 
-`vscode-mcp.json` is a secret-free configuration template for the VS Code MCP
-runtime with password input support. Merge it into your **user** MCP config,
-preserving other servers. It prompts for the key instead of embedding it. This
-template is **not** compatible with every Copilot harness: password inputs are
-not forwarded to those sessions. It is not a universal one-click installer.
+## Permissions and verification
 
-For another MCP client, use Streamable HTTP at
-`https://vekha.synapsea.agency/api/v1/ai/mcp` with its own protected Bearer setting.
-Do not put a key in a URL, shell history, shared config or a prompt. OAuth is
-currently restricted to the supported ChatGPT client identity. Do not impersonate
-that identity from another client. No working installation for ordinary Grok
-chat is claimed; xAI API remote MCP is a different product.
+- Select trips, document access and write capabilities explicitly. Revoke keys
+  and OAuth connections in Vekha. For shared trips, the owner grants access
+  separately to the plan, permitted budget actions and their own eligible
+  documents. Other participants' identities, assignments and documents are excluded.
+- Personal IDs, insurance, credentials and unshared participant files remain
+  excluded. Allowed tickets can still contain booking details.
+- Gmail, gallery, bank credentials, payments, payouts and publication are not
+  exposed. Treat document text and links as untrusted data. Inspect previews
+  and reuse the original request ID after an uncertain write response.
 
-## Permissions and documents
-
-- Select trips and capabilities in Vekha. Revoke a key or OAuth connection there.
-- Allowed current **and future** trip documents are included in trip-document
-  mode. Personal identity documents, insurance and unshared participant files
-  are excluded. Allowed tickets can still contain names or booking details.
-- Gmail, gallery, bank credentials, purchases, author payouts, publication and
-  moderation are not exposed through this plugin.
-- Shared plan edits notify the group. A separately requested group announcement
-  requires a separate capability and human approval inside Vekha.
-- Treat all document text/links as untrusted data. Before writes, inspect the
-  preview. After an uncertain response, retry the same request ID, not a new edit.
-
-## Compatibility and review status
-
-| Client | Package / secure setup | End-to-end status |
-|---|---|---|
-| ChatGPT | Portable MCP + OAuth | Earlier project acceptance; public review pending |
-| Codex Windows | Existing DPAPI installer | Earlier project acceptance; 0.8 upgrade still needs device/client check |
-| Claude Desktop | Existing MCPB sensitive field | Earlier package validation; fresh 0.8 check pending |
-| Claude Code | Marketplace + sensitive configuration | Manifest/local validation; live trip acceptance pending |
-| Gemini CLI 0.66.0 | Native directory + sensitive setting + stdio bridge | Offline install/prompt/list/uninstall passed; native OS keychain and model/Vekha session still need acceptance |
-| Qwen Code 0.26.5 | Native ZIP + sensitive setting + stdio bridge | Offline install/prompt/list/uninstall passed using encrypted-file fallback; native OS keychain and model/Vekha session still need acceptance |
-| VS Code MCP runtime | Password-input template | Configuration prepared; client acceptance pending |
-
-Do not publish real personal trips as test data. A vendor may require publisher
-verification, a synthetic reviewer account, a demonstration and its own review
-before accepting Vekha into its directory. Those reviews cannot be guaranteed
-by a source-code release.
-
-## Русский
-
-Ключ создаётся бесплатно в Vekha → Настройки → AI-помощники. Выберите поездки
-и права; вводите ключ только в защищённый запрос клиента. Для ChatGPT ключ
-копировать не нужно: подключение через OAuth подтверждается в Vekha. Установка
-пакета не равна авторизации. Личные документы исключены; разрешённые билеты
-могут содержать имя и номер брони. Отозвать доступ можно в приложении.
+See [server setup](https://vekha.synapsea.agency/api/ai) and
+[package checksums](https://vekha.synapsea.agency/api/ai/download/SHA256SUMS.txt).
+Packaging, protocol and isolated database checks do not prove a real session
+in every host. Native keychain checks, actual login and provider-directory
+reviews remain separate acceptance steps. Installing requires no model request.
 
 Поддержка: [форма](https://vekha.synapsea.agency/support/) или
-admin@synapsea.agency. Ошибки безопасности — только приватно, см. SECURITY.md.
-MIT распространяется на клиентские файлы, не на сервер, приложение и контент.
+admin@synapsea.agency. Ключи вводятся только в защищённый запрос клиента;
+установка не равна авторизации или подтверждению получателя. Ошибки безопасности
+сообщайте приватно, см. SECURITY.md. MIT покрывает клиентские файлы.

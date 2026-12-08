@@ -1,7 +1,7 @@
 {
   "name": "vekha",
-  "version": "0.8.3",
-  "description": "Plan selected trips and use explicitly granted documents, budgets and members with atomic previews and booking protection.",
+  "version": "0.9.0",
+  "description": "Work with selected Vekha travel plans through a separately connected MCP service. Private access requires supported client authorization and matching recipient consent.",
   "author": {
     "name": "Synapsea",
     "email": "admin@synapsea.agency"
@@ -13,23 +13,5 @@
     "travel",
     "MCP",
     "itinerary"
-  ],
-  "userConfig": {
-    "api_token": {
-      "type": "string",
-      "title": "Vekha API key",
-      "description": "Create a free key in Vekha → Settings → AI assistants. Paste it here, never in chat.",
-      "required": true,
-      "sensitive": true
-    }
-  },
-  "mcpServers": {
-    "vekha": {
-      "type": "http",
-      "url": "https://vekha.synapsea.agency/api/v1/ai/mcp",
-      "headers": {
-        "Authorization": "Bearer ${user_config.api_token}"
-      }
-    }
-  }
+  ]
 }

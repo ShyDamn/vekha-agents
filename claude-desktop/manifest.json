@@ -2,8 +2,8 @@
   "manifest_version": "0.3",
   "name": "vekha",
   "display_name": "Vekha",
-  "version": "0.8.3",
-  "description": "Connect selected Vekha plans and explicitly granted documents, budgets and members. Preview changes before applying.",
+  "version": "0.9.0",
+  "description": "Connect selected Vekha plans and explicitly granted nonpersonal documents and budgets. Preview changes before applying.",
   "author": {
     "name": "Synapsea",
     "email": "admin@synapsea.agency"

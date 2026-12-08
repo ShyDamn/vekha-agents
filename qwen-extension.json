@@ -1,6 +1,6 @@
 {
   "name": "vekha",
-  "version": "0.8.3",
+  "version": "0.9.0",
   "description": "Plan selected Vekha trips with previews, fixed-booking protection and scoped travel documents.",
   "contextFileName": "QWEN.md",
   "mcpServers": {
