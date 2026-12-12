@@ -24,6 +24,19 @@
       },
       "versions": [
         {
+          "version": "0.10.0",
+          "publishTimestamp": 1797060606,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ShyDamn/vekha-agents",
+            "commit": "e225f288b439f75de48120bd9fcb4d1fbffce455",
+            "path": "deepseek-harness"
+          },
+          "engines": {
+            "dsh": "0.2.2-rc.5"
+          }
+        },
+        {
           "version": "0.9.0",
           "publishTimestamp": 1796707746,
           "source": {
