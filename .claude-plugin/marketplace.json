@@ -8,7 +8,7 @@
     {
       "name": "vekha",
       "source": "./claude-code",
-      "version": "0.9.0",
+      "version": "0.10.0",
       "description": "Your Vekha travel plans and selected capabilities"
     }
   ]

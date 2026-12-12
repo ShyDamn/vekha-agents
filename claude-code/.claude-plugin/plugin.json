@@ -1,6 +1,6 @@
 {
   "name": "vekha",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Read selected Vekha trips and prepare explicitly approved itinerary changes.",
   "author": {
     "name": "Synapsea",

@@ -1,6 +1,6 @@
 {
   "name": "vekha",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Work with selected Vekha travel plans through a separately connected MCP service. Private access requires supported client authorization and matching recipient consent.",
   "author": {
     "name": "Synapsea",
@@ -13,5 +13,7 @@
     "travel",
     "MCP",
     "itinerary"
-  ]
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://vekha.synapsea.agency/en/app-privacy/"
 }

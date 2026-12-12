@@ -1,8 +1,6 @@
-# Vekha CLI for Grok Build and Claude Code · 0.9.0 beta
+# Vekha CLI for Grok Build and Claude Code · 0.10.0 beta
 
-Download the dedicated [Grok Build ZIP](https://vekha.synapsea.agency/api/ai/download/vekha-grok.zip)
-or the versioned archive in the [GitHub release](https://github.com/ShyDamn/vekha-agents/releases/tag/v0.9.0).
-Extract it into `vekha-grok-0.9.0`.
+Download the [Grok Build and Claude Code ZIP](https://github.com/ShyDamn/vekha-agents/releases/download/v0.10.0/vekha-grok-0.10.0.zip).
 
 This directory is a Grok Build plugin, using its documented Claude Code plugin
 compatibility. It contains instructions and a remote HTTP MCP descriptor, with
@@ -17,25 +15,26 @@ no hooks or executable server. It is not an installation package for grok.com.
    never in chat, a URL, source code or a shell command saved in history. The
    packaged `${VEKHA_API_KEY}` value is a placeholder expanded by Grok at load.
 3. Extract the dedicated Grok ZIP into a private plugin directory. Start
-   `grok --plugin-dir ./vekha-grok-0.9.0` or add the directory to Grok's plugin paths.
+   `grok --plugin-dir ./vekha-grok-0.10.0` or add the directory to Grok's plugin paths.
    Do not mark extra MCP tools or folders trusted as part of installation.
 4. Inspect `/mcps` or `grok mcp doctor`. The connector uses the key header;
    borrowing ChatGPT's OAuth identity is never part of this setup.
 
-A pending or unassessed recipient cannot export personal trips. Installing this package
+Choose an existing supported receiver in Vekha. A pending or
+unassessed recipient cannot export personal trips. Installing this package
 does not approve a recipient, create consent or grant access. Revocation and
 the selected key's server-enforced permissions apply to every tool call.
 
 
 ## Standalone Claude Code
 
-Use this same key-based CLI ZIP, extracted into `vekha-grok-0.9.0`, for local
+Use this same key-based CLI ZIP, extracted into `vekha-grok-0.10.0`, for local
 Claude Code. The package name reflects its Grok distribution path; its standard
 `.claude-plugin/plugin.json` and `.mcp.json` are also supported by Claude Code.
 Select Claude/Anthropic only if that is the service actually receiving data;
 a differently configured model needs its real recipient. Supply a separate
 Vekha scoped key through protected local `VEKHA_API_KEY` management, then run
-`claude --plugin-dir ./vekha-grok-0.9.0` and inspect `/mcp`.
+`claude --plugin-dir ./vekha-grok-0.10.0` and inspect `/mcp`.
 
 Claude Code expands `${VEKHA_API_KEY}` in the configured Authorization header
 and uses that header instead of OAuth. Do not substitute an Anthropic/provider

@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "vekha",
   "display_name": "Vekha",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Connect selected Vekha plans and explicitly granted nonpersonal documents and budgets. Preview changes before applying.",
   "author": {
     "name": "Synapsea",

@@ -1,6 +1,6 @@
 {
   "name": "vekha",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Selected Vekha trips through MCP, using a separately granted key for the actual receiving service.",
   "author": {"name": "Synapsea", "email": "admin@synapsea.agency"},
   "homepage": "https://vekha.synapsea.agency/api/ai",
