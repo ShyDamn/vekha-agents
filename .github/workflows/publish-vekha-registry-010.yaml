@@ -1,0 +1,58 @@
+name: Publish Vekha registry metadata 0.10.0
+on:
+  push:
+    branches: ['codex/vekha-registry-0-10-0']
+    paths: ['.github/workflows/publish-vekha-registry-010.yaml']
+permissions: {}
+concurrency: vekha-registry-metadata-0-10-0
+jobs:
+  publish:
+    if: ${{ github.repository == 'ShyDamn/vekha-agents' && github.ref == 'refs/heads/codex/vekha-registry-0-10-0' && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      id-token: write
+    steps:
+      - name: Validate and publish registry metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d "$RUNNER_TEMP/vekha-registry.XXXXXXXX")"
+          cd "$work"
+          curl --fail --location --silent --show-error --proto "=https" --proto-redir "=https" --max-time 45 \
+            --output publisher.tgz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.41/mcp-publisher_linux_amd64.tar.gz
+          printf '%s  %s\n' '19c312e8ca959461cdcd66dd64439a0cbfba0ba0ad546faf9ab2b69d66955821' publisher.tgz | sha256sum --check
+          tar -xOzf publisher.tgz mcp-publisher > mcp-publisher
+          chmod 0700 mcp-publisher
+          cat > server.json <<'VEKHA_REGISTRY_METADATA'
+          {
+            "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+            "name": "io.github.ShyDamn/vekha",
+            "title": "Vekha",
+            "description": "Plan selected Vekha trips, read allowed travel documents, and preview itinerary updates.",
+            "version": "0.10.0",
+            "websiteUrl": "https://vekha.synapsea.agency/api/ai",
+            "repository": {
+              "url": "https://github.com/ShyDamn/vekha-agents",
+              "source": "github"
+            },
+            "icons": [
+              {
+                "src": "https://raw.githubusercontent.com/ShyDamn/vekha-agents/5e2a7cae87703f98b229212478aa3bcb5f4291cf/plugins/vekha/assets/icon.svg",
+                "mimeType": "image/svg+xml",
+                "sizes": [
+                  "any"
+                ]
+              }
+            ],
+            "remotes": [
+              {
+                "type": "streamable-http",
+                "url": "https://vekha.synapsea.agency/api/v1/ai/mcp"
+              }
+            ]
+          }
+          VEKHA_REGISTRY_METADATA
+          ./mcp-publisher validate server.json
+          ./mcp-publisher login github-oidc --registry=https://registry.modelcontextprotocol.io
+          ./mcp-publisher publish server.json
