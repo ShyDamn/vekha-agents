@@ -9,7 +9,7 @@
       "name": "vekha",
       "source": "./claude-code",
       "version": "0.10.0",
-      "description": "Your Vekha travel plans and selected capabilities"
+      "description": "Plan selected Vekha trips and preview itinerary changes before saving."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "vekha",
   "version": "0.10.0",
-  "description": "Plan selected Vekha trips with previews, fixed-booking protection and scoped travel documents.",
+  "description": "Plan selected Vekha trips, read permitted travel documents, and preview itinerary changes before saving.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "vekha": {

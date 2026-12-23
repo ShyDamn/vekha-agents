@@ -1,5 +1,7 @@
 # Vekha for AI assistants · 0.10.0 beta
 
+<img src="plugins/vekha/.claude-plugin/icon.png" alt="Vekha" width="96" height="96">
+
 [Vekha](https://vekha.synapsea.agency/) connects selected travel plans to a
 compatible AI assistant. Read itineraries and explicitly permitted documents,
 prepare changes and inspect their preview before saving. Connecting Vekha is

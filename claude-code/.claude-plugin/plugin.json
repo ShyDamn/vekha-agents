@@ -1,7 +1,7 @@
 {
   "name": "vekha",
   "version": "0.10.0",
-  "description": "Read selected Vekha trips and prepare explicitly approved itinerary changes.",
+  "description": "Plan selected Vekha trips and preview itinerary changes before saving.",
   "author": {
     "name": "Synapsea",
     "email": "admin@synapsea.agency"
