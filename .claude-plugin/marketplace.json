@@ -7,9 +7,9 @@
   "plugins": [
     {
       "name": "vekha",
-      "source": "./plugins/vekha",
+      "source": "./claude-code",
       "version": "0.12.0",
-      "description": "Plan selected Vekha trips with scoped access and previewed changes. MCP has no document upload/import, sealed files are unavailable, and Vekha makes no E2EE claim."
+      "description": "Plan trips, check budgets and preview changes before saving. Set VEKHA_API_KEY to a scoped key for your model provider. Encrypted files stay private."
     }
   ]
 }
