@@ -1,0 +1,22 @@
+{
+  "name": "vekha",
+  "version": "0.12.0",
+  "description": "Public landmark and attraction search through Vekha.",
+  "homepage": "https://vekha.synapsea.agency/api/ai",
+  "license": "MIT",
+  "interface": {
+    "displayName": "Vekha",
+    "shortDescription": "Search public landmarks through Vekha",
+    "developerName": "Synapsea",
+    "websiteURL": "https://vekha.synapsea.agency/"
+  },
+  "mcpServers": {
+    "vekha": {
+      "url": "https://vekha.synapsea.agency/api/v1/ai/mcp",
+      "bearerTokenEnvVar": "VEKHA_API_KEY",
+      "enabledTools": [
+        "search_places"
+      ]
+    }
+  }
+}

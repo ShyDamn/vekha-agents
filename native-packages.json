@@ -11,9 +11,8 @@
         "server/index.mjs",
         "skills/travel-plans/SKILL.md",
         "skills/travel-plans/references/connection.md",
-        "skills/travel-plans/references/document-import.md",
-        "skills/travel-plans/references/finance-members.md",
-        "skills/travel-plans/scripts/Upload-Document.ps1"
+        "skills/travel-plans/references/document-access.md",
+        "skills/travel-plans/references/finance-members.md"
       ]
     },
     {
@@ -26,9 +25,8 @@
         "server/index.mjs",
         "skills/travel-plans/SKILL.md",
         "skills/travel-plans/references/connection.md",
-        "skills/travel-plans/references/document-import.md",
-        "skills/travel-plans/references/finance-members.md",
-        "skills/travel-plans/scripts/Upload-Document.ps1"
+        "skills/travel-plans/references/document-access.md",
+        "skills/travel-plans/references/finance-members.md"
       ]
     }
   ]

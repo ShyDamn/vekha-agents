@@ -4,7 +4,18 @@
     "vekha": {
       "type": "streamable-http",
       "url": "https://vekha.synapsea.agency/api/v1/ai/mcp",
-      "extensions": {"com.openai": {"auth": {"type": "oauth", "client": {"mode":"cimd"}, "baseScopes":["vekha.connect"], "resource":"https://vekha.synapsea.agency/api/v1/ai/mcp"}}}
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://vekha.synapsea.agency/api/ai/oauth/authorize",
+            "tokenUrl": "https://vekha.synapsea.agency/api/ai/oauth/token",
+            "client": { "mode": "cimd" },
+            "baseScopes": ["vekha.connect"],
+            "resource": "https://vekha.synapsea.agency/api/v1/ai/mcp"
+          }
+        }
+      }
     }
   }
 }

@@ -7,9 +7,9 @@
   "plugins": [
     {
       "name": "vekha",
-      "source": "./claude-code",
-      "version": "0.10.0",
-      "description": "Plan selected Vekha trips and preview itinerary changes before saving."
+      "source": "./plugins/vekha",
+      "version": "0.12.0",
+      "description": "Plan selected Vekha trips with scoped access and previewed changes. MCP has no document upload/import, sealed files are unavailable, and Vekha makes no E2EE claim."
     }
   ]
 }

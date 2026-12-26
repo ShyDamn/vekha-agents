@@ -1,0 +1,50 @@
+{
+  "$schema": "https://catalog.msh.team/misc/kimi.plugin.schema.json",
+  "name": "vekha",
+  "version": "0.12.0",
+  "description": "Find public places by name and city in Vekha",
+  "keywords": [
+    "vekha",
+    "веха",
+    "путешествия",
+    "места",
+    "поиск мест",
+    "travel",
+    "places"
+  ],
+  "author": "Synapsea",
+  "license": "MIT",
+  "skillInstructions": "",
+  "interface": {
+    "displayName": "Vekha",
+    "shortDescription": "Find public places by name and city in Vekha",
+    "longDescription": "Look up landmarks and public places by name and city. This preview requests public search only.",
+    "developerName": "Synapsea",
+    "websiteURL": "https://vekha.synapsea.agency/",
+    "iconUrl": "",
+    "category": "PRODUCTIVITY",
+    "defaultLocale": "en-US",
+    "locales": "./locales/",
+    "tryPrompts": [
+      "Use Vekha to find the Eiffel Tower in Paris",
+      "Find Hoan Kiem Lake in Hanoi with Vekha",
+      "Find museums in Kazan with Vekha"
+    ],
+    "mcpOverrides": {
+      "vekha": {
+        "displayName": "Vekha",
+        "description": "Find public places by name and city in Vekha"
+      }
+    }
+  },
+  "mcpServers": {
+    "vekha": {
+      "url": "https://vekha.synapsea.agency/api/v1/ai/mcp",
+      "transport": "http",
+      "bearerTokenEnvVar": "VEKHA_API_TOKEN",
+      "enabledTools": [
+        "search_places"
+      ]
+    }
+  }
+}

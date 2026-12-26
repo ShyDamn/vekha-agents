@@ -1,0 +1,41 @@
+name: Publish reviewed Vekha metadata
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published Vekha release tag (vX.Y.Z)
+        required: true
+        type: string
+permissions: {}
+jobs:
+  registry:
+    if: github.repository == 'ShyDamn/vekha-agents' && (github.event_name == 'release' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Read only the released manifest
+        env:
+          RELEASE: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/ShyDamn/vekha-agents/$RELEASE/server.json" -o server.json
+          jq -e --arg version "${RELEASE#v}" '
+            .name == "io.github.ShyDamn/vekha" and .version == $version and
+            .repository.url == "https://github.com/ShyDamn/vekha-agents" and
+            (.remotes | length) == 1 and .remotes[0].type == "streamable-http" and
+            .remotes[0].url == "https://vekha.synapsea.agency/api/v1/ai/mcp" and
+            ((.packages // []) | length) == 0' server.json >/dev/null
+      - name: Verify publisher and publish via GitHub OIDC
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.44/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo '960236525986bbca8621766bee374a4c10c991293656c4350490ec87633acc0d  publisher.tar.gz' | sha256sum --check -
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

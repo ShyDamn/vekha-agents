@@ -1,7 +1,7 @@
 {
   "name": "vekha",
-  "version": "0.10.0",
-  "description": "Plan selected Vekha trips with previews, fixed-booking protection and scoped travel documents.",
+  "version": "0.12.0",
+  "description": "Plan selected Vekha trips with scoped itineraries, budgets and permitted existing documents. Sealed files stay private; assistants cannot add documents. Preview changes before saving. Free: one trip and ten monthly saves; Plus: five trips and 100 saves.",
   "contextFileName": "QWEN.md",
   "mcpServers": {
     "vekha": {

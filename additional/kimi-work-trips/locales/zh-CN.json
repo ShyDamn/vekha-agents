@@ -1,0 +1,16 @@
+{
+  "displayName": "Vekha（维哈）",
+  "shortDescription": "使用 Vekha 规划行程",
+  "longDescription": "仅读取你授权的行程和内容。保存前请先检查每项更改。",
+  "developerName": "Synapsea",
+  "tryPrompts": [
+    "查看已选行程概览",
+    "建议一条步行路线，不要更改行程"
+  ],
+  "mcpOverrides": {
+    "vekha": {
+      "displayName": "Vekha（维哈）",
+      "description": "仅读取你授权的行程和内容。保存前请先检查每项更改。"
+    }
+  }
+}

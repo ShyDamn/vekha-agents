@@ -1,0 +1,17 @@
+{
+  "displayName": "Vekha（维哈）",
+  "shortDescription": "通过 Vekha（维哈）搜索旅行中的公共场所",
+  "longDescription": "通过 Vekha 按名称和城市搜索公共场所。",
+  "developerName": "Synapsea",
+  "tryPrompts": [
+    "用 Vekha 查找巴黎的埃菲尔铁塔",
+    "用 Vekha 查找河内的还剑湖",
+    "用 Vekha 搜索喀山的博物馆"
+  ],
+  "mcpOverrides": {
+    "vekha": {
+      "displayName": "Vekha（维哈）",
+      "description": "通过 Vekha（维哈）搜索旅行中的公共场所"
+    }
+  }
+}

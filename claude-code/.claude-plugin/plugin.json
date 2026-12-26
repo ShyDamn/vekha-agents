@@ -1,35 +1,9 @@
 {
   "name": "vekha",
-  "version": "0.10.0",
-  "description": "Plan selected Vekha trips and preview itinerary changes before saving.",
-  "author": {
-    "name": "Synapsea",
-    "email": "admin@synapsea.agency"
-  },
+  "version": "0.12.0",
+  "description": "Plan selected Vekha trips with a scoped key for the service that receives your trip data. Read only permitted existing documents; sealed files stay private and assistants cannot add documents. Preview edits before saving. Free: one trip and ten monthly saves; Plus: five trips and 100 saves.",
+  "author": {"name": "Synapsea", "email": "admin@synapsea.agency"},
   "homepage": "https://vekha.synapsea.agency/api/ai",
   "repository": "https://github.com/ShyDamn/vekha-agents",
-  "license": "MIT",
-  "keywords": [
-    "travel",
-    "MCP",
-    "itinerary"
-  ],
-  "userConfig": {
-    "api_token": {
-      "type": "string",
-      "title": "Vekha API key",
-      "description": "Create a free key in Vekha → Settings → AI assistants. Paste it here, never in chat.",
-      "required": true,
-      "sensitive": true
-    }
-  },
-  "mcpServers": {
-    "vekha": {
-      "type": "http",
-      "url": "https://vekha.synapsea.agency/api/v1/ai/mcp",
-      "headers": {
-        "Authorization": "Bearer ${user_config.api_token}"
-      }
-    }
-  }
+  "license": "MIT"
 }

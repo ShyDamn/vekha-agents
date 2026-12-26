@@ -1,0 +1,8 @@
+{
+  "protocol": "mcp",
+  "name": "vekha",
+  "title": "Vekha",
+  "description": "Search public landmarks and attractions through Vekha.",
+  "server": "https://vekha.synapsea.agency/api/v1/ai/mcp",
+  "visibility": "private"
+}

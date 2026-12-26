@@ -1,7 +1,8 @@
 {
   "name": "vekha-desktop-bridge",
-  "version": "0.10.0",
+  "version": "0.12.0",
   "private": true,
+  "description": "Vekha MCP bridge for selected trips and explicitly granted capabilities.",
   "type": "module",
   "engines": {
     "node": ">=22"

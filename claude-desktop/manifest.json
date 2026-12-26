@@ -2,8 +2,9 @@
   "manifest_version": "0.3",
   "name": "vekha",
   "display_name": "Vekha",
-  "version": "0.10.0",
-  "description": "Connect selected Vekha plans and explicitly granted nonpersonal documents and budgets. Preview changes before applying.",
+  "version": "0.12.0",
+  "description": "Connect selected Vekha trips with a scoped key. Read permitted plans and existing documents, then preview edits. Sealed files stay private; assistants cannot add documents. Free: one trip and ten monthly saves; Plus: five trips and 100 saves. Plus is RUB 449 per calendar month with no automatic renewal.",
+  "icon": "icon.png",
   "author": {
     "name": "Synapsea",
     "email": "admin@synapsea.agency"
