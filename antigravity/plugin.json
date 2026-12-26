@@ -1,0 +1,17 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "vekha",
+  "displayName": "Vekha",
+  "version": "0.12.0",
+  "description": "Find public landmarks, museums and attractions by name or area with Vekha.",
+  "logo": "assets/icon.svg",
+  "suggestedPrompts": [
+    "Find the Temple of Literature in Hanoi.",
+    "Search for art museums in Madrid."
+  ],
+  "author": { "name": "Synapsea", "url": "https://vekha.synapsea.agency/" },
+  "homepage": "https://vekha.synapsea.agency/api/ai",
+  "repository": "https://github.com/ShyDamn/vekha-agents",
+  "license": "MIT",
+  "keywords": ["travel", "places", "landmarks"]
+}

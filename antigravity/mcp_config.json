@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "places": {
+      "url": "https://vekha.synapsea.agency/api/v1/ai/mcp",
+      "enabledTools": ["search_places"],
+      "headers": { "Authorization": "Bearer ${VEKHA_API_KEY}" },
+      "variables": [
+        {
+          "name": "VEKHA_API_KEY",
+          "title": "Vekha public place search key",
+          "description": "Create a dedicated key in Vekha with public place search only. Leave all trips unselected.",
+          "link": "https://vekha.synapsea.agency/api/ai"
+        }
+      ]
+    }
+  }
+}

@@ -86,6 +86,13 @@ window. It verifies the key and uses Windows CurrentUser encryption. Use
 `Connect-Vekha.vbs` to change it, then open a new Codex chat. Choose the actual
 receiving service; installing Codex does not authenticate ChatGPT.
 
+## Google Antigravity
+
+Use the [Antigravity plugin](./antigravity/) for public place searches.
+From a checkout of this repository run `agy plugin install ./antigravity`.
+Open `/plugin` to enable Vekha with a dedicated public-search key.
+Leave all trips unselected and keep the key out of chat.
+
 ## Gemini CLI
 
 Download the [native Gemini ZIP](https://vekha.synapsea.agency/api/ai/download/vekha-gemini.zip),
