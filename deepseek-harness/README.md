@@ -1,6 +1,8 @@
 # Vekha for DeepSeek Harness 0.12.0
 
-Connect Vekha's scoped public-place search through the DeepSeek Harness Web profile. This package supports Harness 0.2.2-rc.5 and registers one Streamable HTTP server named `vekha`, with no package dependencies or installation scripts. It cannot read private trips or documents or change trip plans. [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
+Connect Vekha through the [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Web profile. This package supports Harness 0.2.2-rc.5 and registers one Streamable HTTP server named `vekha`, with no package dependencies or installation scripts. Start with a public-search key.
+
+For a selected trip, use only the built-in DeepSeek model in Harness. Create a new key in Vekha, select DeepSeek as the actual recipient and approve individual permissions. Keep the key in the credential store. Revoke the key before switching providers. Encrypted files stay private.
 
 ## Install and connect
 

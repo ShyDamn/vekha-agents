@@ -1,0 +1,11 @@
+{
+  "version": "2",
+  "plugins": [
+    {
+      "id": "vekha",
+      "displayName": "Vekha · Public places",
+      "clients": ["cli"],
+      "source": "https://github.com/ShyDamn/vekha-agents/releases/download/v0.12.0/vekha-kimi-code-0.12.0-preview.zip"
+    }
+  ]
+}

@@ -130,13 +130,23 @@ This package does not install into grok.com consumer chat.
 
 ## Kimi, Mistral and DeepSeek
 
-Kimi Code and Kimi Work have separate archives for public-place search and
-selected-trip access. The selected-trip packages support reads and previewed
-changes under permissions you choose in Vekha. Mistral Vibe and DeepSeek Harness
-packages are limited to public-place search. Download the right archive from
-the [v0.12.0 release](https://github.com/ShyDamn/vekha-agents/releases/tag/v0.12.0)
-and use each package's README for installation. These packages are distributed
-as release archives, not as listings in each provider's catalog.
+In **Kimi Code CLI**, open the [Vekha custom marketplace](https://raw.githubusercontent.com/ShyDamn/vekha-agents/main/kimi-marketplace.json) with the following command and install **Vekha · Public places**.
+
+```text
+/plugins marketplace https://raw.githubusercontent.com/ShyDamn/vekha-agents/main/kimi-marketplace.json
+```
+
+Use a dedicated public-search key in `VEKHA_API_KEY`. The listing exposes only
+`search_places`. Kimi Work has a separate preview archive. The Kimi trip
+previews require a verified personal-data route and remain unavailable for
+personal trips until that route is enabled.
+
+For **Mistral Vibe Work** and **DeepSeek Harness**, start with public search.
+Only the native provider models in those configurations are eligible to request
+separate scoped trip access. An existing search key keeps its original limits.
+With **Qwen Code**, trip access requires a paid Qwen Account with the native
+Qwen model. Choose the provider and each trip in Vekha before creating a key.
+Download the [client archives](https://github.com/ShyDamn/vekha-agents/releases/tag/v0.12.0).
 
 See the [Claude Code package](https://github.com/ShyDamn/vekha-agents/tree/v0.12.0/claude-code)
 and [DeepSeek Harness package](https://github.com/ShyDamn/vekha-agents/tree/v0.12.0/deepseek-harness)
