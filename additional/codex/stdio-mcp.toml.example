@@ -1,0 +1,7 @@
+[mcp_servers.vekha]
+command = "node"
+args = ["C:/replace/with/the/extracted/archive/marketplace/stdio-credential-bridge.mjs"]
+startup_timeout_sec = 20
+
+[mcp_servers.vekha.env]
+VEKHA_CREDENTIAL_REF = "codex"

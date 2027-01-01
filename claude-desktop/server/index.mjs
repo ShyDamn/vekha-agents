@@ -31,24 +31,28 @@ export function createBridge(token, request = fetch) {
   };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  let bridge;
-  try { bridge = createBridge(process.env.VEKHA_API_KEY); } catch (e) { process.stderr.write(`${e.message}\n`); process.exit(1); }
+export function serveStdio(bridge) {
   let buffer = '', queue = Promise.resolve(), queued = 0;
   process.stdin.setEncoding('utf8');
   process.stdin.on('data', chunk => {
     buffer += chunk;
-    if (Buffer.byteLength(buffer) > 512 * 1024) process.exit(1);
+    if (Buffer.byteLength(buffer) > 512 * 1024) { process.exitCode = 1; process.stdin.destroy(); return; }
     for (;;) {
       const end = buffer.indexOf('\n'); if (end < 0) break;
       const line = buffer.slice(0, end); buffer = buffer.slice(end + 1);
       if (!line.trim()) continue;
-      if (++queued > 32) process.exit(1);
+      if (++queued > 32) { process.exitCode = 1; process.stdin.destroy(); return; }
       queue = queue.then(async () => {
         try { const result = await bridge(JSON.parse(line)); if (result) process.stdout.write(`${JSON.stringify(result)}\n`); } catch { process.stdout.write(`${JSON.stringify({jsonrpc:'2.0',id:null,error:{code:-32700,message:'Invalid JSON request'}})}\n`); }
         finally { queued--; }
       });
     }
   });
-  process.stdin.on('end', () => { void queue.then(() => process.exit(0)); });
+  process.stdin.on('end', () => { void queue.then(() => { if (process.exitCode === undefined) process.exitCode = 0; }); });
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  let bridge;
+  try { bridge = createBridge(process.env.VEKHA_API_KEY); } catch (e) { process.stderr.write(`${e.message}\n`); process.exit(1); }
+  serveStdio(bridge);
 }

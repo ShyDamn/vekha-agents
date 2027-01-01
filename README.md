@@ -2,6 +2,8 @@
 
 ![Vekha mark — ivory V and orange point on a dark field](branding/vekha-icon.png)
 
+[Setup guide for 24 assistants](CLIENTS.md)
+
 [Vekha](https://vekha.synapsea.agency/) connects selected travel plans to a
 compatible AI assistant. Read itineraries and explicitly permitted existing
 documents, prepare changes and inspect their preview before saving. Free allows

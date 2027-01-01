@@ -1,0 +1,14 @@
+{
+  "mcp": {
+    "servers": {
+      "vekha": {
+        "url": "https://vekha.synapsea.agency/api/v1/ai/mcp",
+        "transport": "streamable-http",
+        "headers": {
+          "Authorization": "Bearer ${VEKHA_OPENCLAW_API_KEY}"
+        },
+        "enabled": false
+      }
+    }
+  }
+}

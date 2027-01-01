@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "vekha": {
+      "url": "https://vekha.synapsea.agency/api/v1/ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${VEKHA_PI_API_KEY}"
+      },
+      "description": "Vekha travel planning with owner-selected trip permissions"
+    }
+  }
+}

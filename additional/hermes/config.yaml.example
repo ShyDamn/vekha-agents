@@ -1,0 +1,8 @@
+mcp_servers:
+  vekha:
+    command: "node"
+    args:
+      - "C:/replace/with/the/extracted/archive/marketplace/stdio-credential-bridge.mjs"
+    env:
+      VEKHA_CREDENTIAL_REF: "hermes"
+    timeout: 180

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "vekha": {
+      "url": "https://vekha.synapsea.agency/api/v1/ai/mcp",
+      "transport": "http",
+      "headers": {},
+      "disabled": true
+    }
+  }
+}

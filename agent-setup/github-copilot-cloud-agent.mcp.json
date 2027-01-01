@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "vekha": {
+      "type": "http",
+      "url": "https://vekha.synapsea.agency/api/v1/ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${COPILOT_MCP_VEKHA_API_KEY}"
+      },
+      "tools": [
+        "describe_plan_commands"
+      ]
+    }
+  }
+}

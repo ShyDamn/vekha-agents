@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "packages": [
+    {
+      "name": "mcp-clients",
+      "files": [
+        "LICENSE",
+        "additional/mcp-client-packages.json",
+        "additional/pi/README.md",
+        "additional/pi/mcp.json",
+        "additional/hermes/README.md",
+        "additional/hermes/config.yaml.example",
+        "additional/codex/README.md",
+        "additional/codex/stdio-mcp.toml.example",
+        "additional/grok-build/README.md",
+        "additional/grok-build/mcp.json",
+        "additional/opencode/README.md",
+        "additional/opencode/opencode.json",
+        "additional/capy/README.md",
+        "additional/capy/mcp.json",
+        "additional/orca/README.md",
+        "additional/orca/mcp.json",
+        "additional/claude-duet/README.md",
+        "marketplace/stdio-credential-bridge.mjs",
+        "marketplace/Vekha-LocalCredential.ps1",
+        "claude-desktop/server/index.mjs"
+      ]
+    }
+  ]
+}

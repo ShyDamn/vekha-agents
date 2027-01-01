@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2027-01-01",
+  "runtimeVerification": "not-performed",
+  "endpoint": "https://vekha.synapsea.agency/api/v1/ai/mcp",
+  "clients": [
+    {
+      "id": "chatgpt-dots",
+      "name": "ChatGPT Dots",
+      "channel": "existing ChatGPT app/plugin connection",
+      "adapter": "manual-only; Dots inherits connected ChatGPT apps",
+      "connectionTested": false,
+      "manualCard": "manual-cards.md#chatgpt-dots",
+      "sources": [
+        "https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs",
+        "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"
+      ]
+    },
+    {
+      "id": "grok-bot",
+      "name": "Grok Bot",
+      "channel": "Connect apps → Add a custom connector → Remote HTTPS",
+      "adapter": "manual Bearer header; no file because credentials belong in the provider UI",
+      "connectionTested": false,
+      "manualCard": "manual-cards.md#grok-bot",
+      "sources": [
+        "https://docs.grok.com/grok-bot/mcp",
+        "https://docs.grok.com/grok-bot/computer-and-apps"
+      ]
+    },
+    {
+      "id": "muse",
+      "name": "Muse from Meta",
+      "channel": "Settings → Connectors → Custom Connector",
+      "adapter": "experimental HTTP recipe, no published Muse import schema",
+      "configFiles": ["muse-probe.json"],
+      "connectionTested": false,
+      "manualCard": "manual-cards.md#muse",
+      "sources": [
+        "https://www.meta.com/en-gb/help/superintelligence/1687253048996149/",
+        "https://apps.apple.com/us/app/muse-from-meta/id6760173601"
+      ]
+    },
+    {
+      "id": "antigravity",
+      "name": "Google Antigravity",
+      "channel": "MCP Servers UI or user mcp_config.json",
+      "adapter": "manual-only; remote header secret substitution is not documented",
+      "connectionTested": false,
+      "manualCard": "manual-cards.md#antigravity",
+      "sources": ["https://antigravity.google/docs/mcp/"]
+    },
+    {
+      "id": "t3-code",
+      "name": "T3 Code",
+      "channel": "Settings → Tools; environment or project scope",
+      "adapter": "settings JSON template with server disabled and VEKHA_T3_API_KEY reference",
+      "connectionTested": false,
+      "configFiles": ["t3code.settings.json"],
+      "manualCard": "manual-cards.md#t3-code",
+      "sources": ["https://github.com/pingdotgg/t3code/blob/main/docs/user/tools.md"]
+    },
+    {
+      "id": "devin",
+      "name": "Devin CLI",
+      "channel": ".devin/mcp_config.local.json local override",
+      "adapter": "local JSON example with server disabled and no credential",
+      "connectionTested": false,
+      "configFiles": ["devin.mcp_config.local.example.json"],
+      "manualCard": "manual-cards.md#devin",
+      "sources": [
+        "https://docs.devin.ai/cli/extensibility/mcp/configuration",
+        "https://docs.devin.ai/cli/extensibility/mcp/overview"
+      ]
+    },
+    {
+      "id": "manus",
+      "name": "Manus",
+      "channel": "Connectors → Create → Add MCP by URL",
+      "adapter": "manual URL and custom Authorization header; import schema unconfirmed",
+      "connectionTested": false,
+      "manualCard": "manual-cards.md#manus",
+      "sources": [
+        "https://manus.im/features/connectors",
+        "https://manus.im/connectors/apify"
+      ]
+    },
+    {
+      "id": "lovable",
+      "name": "Lovable",
+      "channel": "Connectors → Add custom → MCP server",
+      "adapter": "manual UI setup; no portable host config documented",
+      "connectionTested": false,
+      "manualCard": "manual-cards.md#lovable",
+      "sources": [
+        "https://docs.lovable.dev/integrations/custom-mcp",
+        "https://docs.lovable.dev/integrations/desktop-app"
+      ]
+    },
+    {
+      "id": "replit-agent",
+      "name": "Replit Agent",
+      "channel": "Settings → Integrations → Manage integrations → Add custom",
+      "adapter": "manual UI setup; choose personal scope unless workspace sharing is intended",
+      "connectionTested": false,
+      "manualCard": "manual-cards.md#replit-agent",
+      "sources": ["https://docs.replit.com/build/connect-via-mcp"]
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "channel": "Gateway MCP settings or gateway config",
+      "adapter": "gateway JSON template with server disabled and VEKHA_OPENCLAW_API_KEY reference",
+      "connectionTested": false,
+      "configFiles": ["openclaw.config.json"],
+      "manualCard": "manual-cards.md#openclaw",
+      "sources": [
+        "https://docs.openclaw.ai/tools/mcp",
+        "https://docs.openclaw.ai/gateway/config-secrets-env"
+      ]
+    },
+    {
+      "id": "github-copilot",
+      "name": "GitHub Copilot",
+      "channel": "VS Code .mcp.json or GitHub repository MCP settings",
+      "adapter": "portable VS Code template and cloud-agent template allowing only describe_plan_commands",
+      "connectionTested": false,
+      "configFiles": [
+        "github-copilot-vscode.mcp.json",
+        "github-copilot-cloud-agent.mcp.json"
+      ],
+      "manualCard": "manual-cards.md#github-copilot",
+      "sources": [
+        "https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app",
+        "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers",
+        "https://code.visualstudio.com/docs/agents/reference/mcp-configuration"
+      ]
+    },
+    {
+      "id": "microsoft-copilot",
+      "name": "Microsoft Copilot Studio",
+      "channel": "Copilot Studio → Tools → Add a tool → New tool → Model Context Protocol",
+      "adapter": "manual UI setup; API-key Authorization header behavior must be checked in the tenant UI",
+      "connectionTested": false,
+      "manualCard": "manual-cards.md#microsoft-copilot",
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent",
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/publication-fundamentals-publish-channels"
+      ]
+    },
+    {
+      "id": "perplexity-computer",
+      "name": "Perplexity Computer",
+      "channel": "Plugins → Add custom → Add MCP connector",
+      "adapter": "manual UI; documented API Key auth sends the supplied key as Bearer",
+      "connectionTested": false,
+      "manualCard": "manual-cards.md#perplexity-computer",
+      "sources": [
+        "https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors"
+      ]
+    },
+    {
+      "id": "kiro",
+      "name": "Kiro",
+      "channel": ".kiro/settings/mcp.json or ~/.kiro/settings/mcp.json; IDE/CLI",
+      "adapter": "IDE/CLI JSON template with server disabled and VEKHA_KIRO_API_KEY reference",
+      "connectionTested": false,
+      "configFiles": ["kiro.mcp.json"],
+      "manualCard": "manual-cards.md#kiro",
+      "sources": [
+        "https://kiro.dev/docs/mcp/",
+        "https://kiro.dev/docs/mcp/configuration/",
+        "https://kiro.dev/docs/mcp/share/"
+      ]
+    }
+  ]
+}
